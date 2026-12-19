@@ -9,10 +9,10 @@ REST is an architectural style centered on resources, representations, standard 
 **Pitfalls / follow-up:** RPC-style `/createOrder` can use HTTP but is not strongly resource-oriented.
 
 ## 2. Stateless
-In a stateless request, all information required to process it is supplied by the request or a central service, not implicit server session state. It improves horizontal scaling and retry behavior because any instance can handle a request. Authentication or authorization state may still be represented by a token. Server-side cache or data storage is allowed; conversational state is the concern.
-**Mechanism / example:** A bearer token carries authentication claims or a reference to server-side token state.
-**Depth:** Junior: no session. Middle: JWT/token. Senior: distributed state.
-**Pitfalls / follow-up:** Stateless does not mean database or cache cannot retain business state.
+In a stateless request, all information required to process it is supplied by the request or a central service, not implicit server session state. It improves horizontal scaling and retry behavior because any instance can handle a request. Server-side cache or data storage is allowed; conversational state is the concern.
+**Mechanism / example:** A bearer token can carry signed claims or identify server-side token state. A server-side session stores state behind an opaque cookie identifier; it can be shared across instances with a session store. A self-contained JWT can avoid a session lookup on each request, but revocation, key rotation, claim freshness, expiry, issuer, and audience still require deliberate policy.
+**Depth:** Junior: distinguish token and session. Middle: compare shared-session infrastructure with token validation. Senior: revocation, key rotation, claim scope, and failure modes.
+**Pitfalls / follow-up:** JWT is not automatically safer or more scalable: long-lived or over-scoped claims are risky, and a distributed session store can scale. Stateless does not mean database or cache cannot retain business state.
 
 ## 3. Main REST methods
 GET reads a representation, POST creates or performs a non-idempotent action, PUT replaces a known representation, PATCH partially updates, and DELETE removes or schedules removal. HEAD and OPTIONS expose metadata and capabilities. The method must match the resource semantics and status response. Safe and idempotent properties affect retries.

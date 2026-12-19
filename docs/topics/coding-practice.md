@@ -30,6 +30,27 @@ Compare a prefix against each string while it is not a prefix, shrinking until a
 
 It maintains a moving range and updates aggregate state incrementally, avoiding repeated full-range scans.
 
+**Example — shortest non-empty subarray with sum exactly `target`:** For arbitrary integers, keep the earliest index for each prefix sum. At each end index, look for `prefixSum - target`; the difference in indices is a matching subarray length. This gives expected $O(n)$ time and $O(n)$ extra space with a hash map. A two-pointer sliding window is simpler for non-negative values and positive targets, but is not generally correct when negative values can appear.
+
+```java
+int shortestExactSum(int[] values, long target) {
+    Map<Long, Integer> earliestIndex = new HashMap<>();
+    earliestIndex.put(0L, -1);
+
+    long prefixSum = 0;
+    int shortest = Integer.MAX_VALUE;
+    for (int end = 0; end < values.length; end++) {
+        prefixSum += values[end];
+        Integer prior = earliestIndex.get(prefixSum - target);
+        if (prior != null) {
+            shortest = Math.min(shortest, end - prior);
+        }
+        earliestIndex.putIfAbsent(prefixSum, end);
+    }
+    return shortest == Integer.MAX_VALUE ? 0 : shortest;
+}
+```
+
 ## 5. How do you find top K elements efficiently?
 
 Use a bounded heap of size K, or a bucket/radix strategy when the value range makes it suitable.

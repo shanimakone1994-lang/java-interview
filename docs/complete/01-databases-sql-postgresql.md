@@ -190,6 +190,8 @@ FROM employees;
 
 `WHERE` filters source rows before grouping; `HAVING` filters groups after aggregation. `GROUP BY` forms aggregate groups and `ORDER BY` sorts the final output. A CTE (`WITH`) names a query expression for one statement and can improve readability; it is not necessarily materialized or faster. A temporary table stores intermediate rows for a session or transaction according to database-specific lifetime rules and may be indexed. Choose based on reuse, size, optimizer behavior, and the target engine.
 
+The **logical** processing order of a `SELECT` is approximately `FROM`/`JOIN` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `DISTINCT` → `ORDER BY` → `OFFSET`/`FETCH` (or dialect-specific `LIMIT`). Window expressions are evaluated after filtering and grouping but before final ordering. This model explains alias and aggregate visibility; it is not the physical execution order, which the optimizer may change while preserving semantics.
+
 A subquery may return a scalar, a row set, or a relation used by its outer query. A correlated subquery references outer-query values, but the optimizer may transform it; do not assume it physically runs once per outer row. `EXISTS` tests whether a subquery has any row; `IN` tests membership. Neither is universally faster. `NOT IN` has surprising behavior if the subquery contains null, so `NOT EXISTS` is often safer for anti-joins.
 
 ```sql

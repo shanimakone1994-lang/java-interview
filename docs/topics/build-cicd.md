@@ -30,6 +30,29 @@ A build that produces the same artifact given the same source and dependencies. 
 
 Use platform secret stores and short-lived credentials. Never write credentials into source, logs, or Docker layers.
 
+## A safe everyday Git workflow
+
+| Goal | Typical command |
+|---|---|
+| Get a repository | `git clone <url>` |
+| Check the working tree | `git status` and `git diff` |
+| Stage and commit a focused change | `git add <paths>` then `git commit -m "message"` |
+| Inspect history or branches | `git log --oneline` and `git branch --all` |
+| Update a local branch | `git fetch` then review and merge or rebase the intended upstream |
+| Publish a branch | `git push -u origin <branch>` |
+
+Review staged changes with `git diff --cached` before committing. Do not use `git push --force` as a routine fix; if rewriting a branch is necessary, coordinate first and prefer `--force-with-lease` so an unexpected remote update is not silently overwritten.
+
+## Common Maven checks
+
+- `mvn test` compiles and runs the test phase.
+- `mvn package` runs the lifecycle through packaging, including earlier phases such as test.
+- `mvn clean verify` removes prior build output and runs verification checks.
+- `mvn dependency:tree` helps inspect resolved dependency paths and conflicts.
+- `mvn -DskipTests package` skips test execution but may still compile tests; do not use it as evidence that the change is tested.
+
+Use the Maven Wrapper (`mvnw`/`mvnw.cmd`) when the repository provides it so contributors use the project's pinned Maven version.
+
 **Follow-up:** How would you make a CI pipeline fail fast but still collect useful diagnostics?
 
 <div align="right"><a href="../topic-index.md">⬅️ Back to Index</a></div>

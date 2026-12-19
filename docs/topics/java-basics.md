@@ -58,7 +58,7 @@ The following revision notes add practical topics from the supplied Core Java re
 
 ### Program entry point and arguments
 
-The conventional application entry point is `public static void main(String[] args)`. The launcher supplies command-line arguments as strings; validate the count and parse values before using them. Quoting and argument splitting are performed by the shell or launcher environment, so an argument containing spaces should be quoted appropriately for that environment.
+The conventional application entry point is `public static void main(String[] args)`. Java permits other overloaded `main` methods, but the traditional launcher selects the recognized entry-point signature; an overload does not replace it. The launcher supplies command-line arguments as strings; validate the count and parse values before using them. Quoting and argument splitting are performed by the shell or launcher environment, so an argument containing spaces should be quoted appropriately for that environment.
 
 ```java
 public class Sum {

@@ -50,6 +50,10 @@ It exposes operational endpoints for health, metrics, environment, and diagnosti
 
 Profiles activate environment-specific beans or property sources. Use profiles for configuration differences, not broad application branches.
 
+## Spring Security filter chain at a glance
+
+An incoming request is matched to a configured `SecurityFilterChain`; filters can load or establish the security context, authenticate credentials (for example, a bearer token), apply authorization rules, and translate authentication or access-denied failures before the request reaches the controller. Exact filters and order depend on configuration. Keep authorization checks at the service/resource boundary too, and never treat a gateway-only check as sufficient for a service that can be reached through another path.
+
 <div align="right"><a href="../topic-index.md">⬅️ Back to Index</a></div>
 
 **Follow-up:** How would you test a Spring service that uses a repository and transaction boundary?

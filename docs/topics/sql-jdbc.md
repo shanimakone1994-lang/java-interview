@@ -40,7 +40,9 @@ Two transactions wait for locks held by each other. Prevent with consistent lock
 
 ## 8. How should connection pooling be configured?
 
-Set a bounded pool size, validation, connection timeout, and minimum/maximum lifetime. The pool size should align with database capacity and workload, not the number of CPUs alone.
+Set a bounded pool size, connection-acquisition timeout, and minimum/maximum lifetime based on the driver, database, and workload. HikariCP is Spring Boot's common default pool, but the pool size should align with database capacity and workload—not the number of CPUs alone. A larger pool can increase database contention rather than improve throughput.
+
+**Troubleshooting:** Compare connection-acquisition latency with SQL execution latency. Watch active, idle, and pending/waiting connections, acquisition timeouts, query duration, and database CPU/lock pressure. Check for slow queries, long transactions, leaked connections, and traffic bursts before increasing the maximum pool size. Enable leak detection only as a diagnostic aid and tune it to avoid noisy false alarms.
 
 **Follow-up:** How would you diagnose a service whose database pool has frequent wait timeouts?
 
@@ -57,5 +59,9 @@ Set a bounded pool size, validation, connection timeout, and minimum/maximum lif
 - Normalization helps avoid update anomalies; denormalization is a measured workload trade-off. OLTP and OLAP describe different access patterns.
 
 For query examples, SQL dialect caveats, duplicate handling, constraints, CTEs, window functions, transactions, and optimization details, see the [complete Databases / SQL / PostgreSQL guide](../complete/01-databases-sql-postgresql.md).
+
+### Logical order of a `SELECT`
+
+For reasoning about aliases and aggregates, the conceptual processing order is `FROM`/`JOIN` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `DISTINCT` → `ORDER BY` → `OFFSET`/`FETCH` (or dialect-specific `LIMIT`). This explains, for example, why a select-list alias is generally unavailable in `WHERE`, and why aggregate filters belong in `HAVING`. It is a logical model, not a promise about the database's physical execution plan; the optimizer may reorder work while preserving query semantics.
 
 <div align="right"><a href="../topic-index.md">⬅️ Back to Index</a></div>

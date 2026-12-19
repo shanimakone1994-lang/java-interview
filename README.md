@@ -2,6 +2,8 @@
 
 A practical, image-supported study guide for Java and backend interviews. The repository combines core language concepts, JVM internals, concurrency, Spring Boot, databases, messaging, cloud-native systems, and system design.
 
+**📚 [Open the Java Interview Topic Index](docs/topic-index.md)** — browse all 538 core questions, study guides, and supplemental practice.
+
 ![Java preparation roadmap](assets/diagrams/java-prep-roadmap.svg)
 
 ## Table of Contents
