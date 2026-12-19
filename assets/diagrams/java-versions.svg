@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500">
+  <rect width="1000" height="500" rx="24" fill="#0f172a"/>
+  <text x="500" y="48" text-anchor="middle" font-family="Segoe UI,Arial" font-size="28" font-weight="700" fill="#f8fafc">Java Evolution: 8 → 17 → 21</text>
+  <g font-family="Segoe UI,Arial">
+    <rect x="40" y="85" width="280" height="315" rx="18" fill="#e0f2fe" stroke="#38bdf8" stroke-width="3"/>
+    <text x="180" y="125" text-anchor="middle" font-size="24" font-weight="700" fill="#075985">Java 8</text>
+    <text x="180" y="150" text-anchor="middle" font-size="14" fill="#0369a1">Functional &amp; Stream Era</text>
+    <g font-size="16" fill="#0f172a">
+      <text x="70" y="188">• Lambda expressions</text>
+      <text x="70" y="220">• Functional interfaces</text>
+      <text x="70" y="252">• Stream API</text>
+      <text x="70" y="284">• Default/interface methods</text>
+      <text x="70" y="316">• java.time (Date/Time)</text>
+      <text x="70" y="348">• Optional</text>
+      <text x="70" y="380">• Method references</text>
+    </g>
+
+    <rect x="360" y="85" width="280" height="315" rx="18" fill="#ede9fe" stroke="#8b5cf6" stroke-width="3"/>
+    <text x="500" y="125" text-anchor="middle" font-size="24" font-weight="700" fill="#5b21b6">Java 17</text>
+    <text x="500" y="150" text-anchor="middle" font-size="14" fill="#6d28d9">Modern Language &amp; LTS</text>
+    <g font-size="16" fill="#0f172a">
+      <text x="390" y="188">• Records</text>
+      <text x="390" y="220">• Sealed classes</text>
+      <text x="390" y="252">• Text blocks</text>
+      <text x="390" y="284">• Pattern matching for instanceof</text>
+      <text x="390" y="316">• Strong encapsulation</text>
+      <text x="390" y="348">• Enhanced switch (preview)</text>
+      <text x="390" y="380">• Modern GCs: G1, ZGC, Shenandoah</text>
+    </g>
+
+    <rect x="680" y="85" width="280" height="315" rx="18" fill="#dcfce7" stroke="#22c55e" stroke-width="3"/>
+    <text x="820" y="125" text-anchor="middle" font-size="24" font-weight="700" fill="#166534">Java 21</text>
+    <text x="820" y="150" text-anchor="middle" font-size="14" fill="#15803d">Concurrency &amp; Modern Modeling</text>
+    <g font-size="16" fill="#0f172a">
+      <text x="710" y="188">• Virtual threads</text>
+      <text x="710" y="220">• Record patterns</text>
+      <text x="710" y="252">• Pattern matching for switch</text>
+      <text x="710" y="284">• Sequenced collections</text>
+      <text x="710" y="316">• Scoped values</text>
+      <text x="710" y="348">• Generational ZGC</text>
+      <text x="710" y="380">• Structured concurrency (preview)</text>
+    </g>
+  </g>
+  <g stroke="#94a3b8" stroke-width="5" marker-end="url(#arrow)">
+    <line x1="320" y1="242" x2="350" y2="242"/>
+    <line x1="640" y1="242" x2="670" y2="242"/>
+  </g>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker></defs>
+  <text x="500" y="445" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" fill="#cbd5e1">Functional programming → modern data modeling → lightweight concurrency</text>
+  <text x="500" y="478" text-anchor="middle" font-family="Segoe UI,Arial" font-size="14" fill="#94a3b8">Interview themes: Lambda • Streams • Records • Sealed Types • Virtual Threads • Pattern Matching</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+  <rect width="1200" height="620" rx="24" fill="#f8fafc"/>
+  <text x="600" y="48" text-anchor="middle" font-family="Segoe UI,Arial" font-size="30" font-weight="700" fill="#0f172a">Reference Sources → Java Interview Guide</text>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+
+  <g font-family="Segoe UI,Arial" font-size="15" fill="#0f172a">
+    <rect x="40" y="105" width="300" height="430" rx="18" fill="#dbeafe" stroke="#3b82f6" stroke-width="3"/>
+    <text x="190" y="145" text-anchor="middle" font-size="20" font-weight="700">Reference Sources</text>
+
+    <rect x="70" y="175" width="240" height="46" rx="8" fill="#fff"/><text x="190" y="204" text-anchor="middle">Sudheer J + Deepak Vadgama</text>
+    <rect x="70" y="235" width="240" height="46" rx="8" fill="#fff"/><text x="190" y="264" text-anchor="middle">DevInterview + Viacheslav</text>
+    <rect x="70" y="295" width="240" height="46" rx="8" fill="#fff"/><text x="190" y="324" text-anchor="middle">Spring Boot Microservices V2</text>
+    <rect x="70" y="355" width="240" height="46" rx="8" fill="#fff"/><text x="190" y="384" text-anchor="middle">Java + Spring Official Docs</text>
+    <rect x="70" y="415" width="240" height="46" rx="8" fill="#fff"/><text x="190" y="444" text-anchor="middle">Kafka + Redis + Kubernetes Docs</text>
+    <text x="190" y="500" text-anchor="middle" font-size="13" fill="#64748b">Topic discovery, standards, examples</text>
+
+    <rect x="450" y="105" width="300" height="430" rx="18" fill="#ede9fe" stroke="#8b5cf6" stroke-width="3"/>
+    <text x="600" y="145" text-anchor="middle" font-size="20" font-weight="700">How This Guide Uses Them</text>
+
+    <rect x="480" y="175" width="240" height="46" rx="8" fill="#fff"/><text x="480" y="204">• Build one topic index</text>
+    <rect x="480" y="235" width="240" height="46" rx="8" fill="#fff"/><text x="480" y="264">• Remove duplicate questions</text>
+    <rect x="480" y="295" width="240" height="46" rx="8" fill="#fff"/><text x="480" y="324">• Write original explanations</text>
+    <rect x="480" y="355" width="240" height="46" rx="8" fill="#fff"/><text x="480" y="384">• Add images and code examples</text>
+    <rect x="480" y="415" width="240" height="46" rx="8" fill="#fff"/><text x="480" y="444">• Link official documentation</text>
+    <text x="600" y="500" text-anchor="middle" font-size="13" fill="#64748b">Original synthesis • no copied answer set</text>
+
+    <rect x="860" y="105" width="300" height="430" rx="18" fill="#dcfce7" stroke="#22c55e" stroke-width="3"/>
+    <text x="1010" y="145" text-anchor="middle" font-size="20" font-weight="700">Interview Preparation Output</text>
+
+    <rect x="890" y="175" width="240" height="46" rx="8" fill="#fff"/><text x="1010" y="204" text-anchor="middle">Core Java</text>
+    <rect x="890" y="235" width="240" height="46" rx="8" fill="#fff"/><text x="1010" y="264" text-anchor="middle">Spring Boot + REST</text>
+    <rect x="890" y="295" width="240" height="46" rx="8" fill="#fff"/><text x="1010" y="324" text-anchor="middle">Data + Transactions</text>
+    <rect x="890" y="355" width="240" height="46" rx="8" fill="#fff"/><text x="1010" y="384" text-anchor="middle">Kafka + Redis</text>
+    <rect x="890" y="415" width="240" height="46" rx="8" fill="#fff"/><text x="1010" y="444" text-anchor="middle">Microservices + Kubernetes</text>
+    <text x="1010" y="500" text-anchor="middle" font-size="13" fill="#64748b">538 questions • 21 topic guides</text>
+  </g>
+
+  <g stroke="#475569" stroke-width="4" fill="none" marker-end="url(#arrow)">
+    <line x1="340" y1="320" x2="440" y2="320"/>
+    <line x1="750" y1="320" x2="850" y2="320"/>
+  </g>
+</svg>

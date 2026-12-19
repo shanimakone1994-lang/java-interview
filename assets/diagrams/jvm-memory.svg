@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">
+<rect width="900" height="420" rx="24" fill="#f8fafc"/><text x="450" y="45" text-anchor="middle" font-family="Segoe UI,Arial" font-size="26" font-weight="700" fill="#0f172a">JVM Memory Overview</text>
+<rect x="40" y="90" width="500" height="280" rx="18" fill="#dbeafe" stroke="#3b82f6" stroke-width="3"/><text x="290" y="125" text-anchor="middle" font-family="Segoe UI,Arial" font-size="20" font-weight="700" fill="#1e3a8a">Heap — shared object storage</text>
+<rect x="80" y="150" width="200" height="180" rx="12" fill="#93c5fd"/><text x="180" y="220" text-anchor="middle" font-family="Segoe UI,Arial" font-size="18" fill="#172554">Young Generation</text>
+<text x="180" y="250" text-anchor="middle" font-family="Segoe UI,Arial" font-size="14" fill="#172554">Eden • Survivor</text>
+<rect x="300" y="150" width="200" height="180" rx="12" fill="#60a5fa"/><text x="400" y="220" text-anchor="middle" font-family="Segoe UI,Arial" font-size="18" fill="#172554">Old Generation</text>
+<text x="400" y="250" text-anchor="middle" font-family="Segoe UI,Arial" font-size="14" fill="#172554">Long-lived objects</text>
+<rect x="580" y="90" width="280" height="280" rx="18" fill="#ede9fe" stroke="#8b5cf6" stroke-width="3"/><text x="720" y="125" text-anchor="middle" font-family="Segoe UI,Arial" font-size="20" font-weight="700" fill="#4c1d95">Thread-Local &amp; Native</text>
+<rect x="620" y="150" width="200" height="60" rx="12" fill="#c4b5fd"/><text x="720" y="186" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" fill="#2e1065">Stack / Frames</text>
+<rect x="620" y="230" width="200" height="60" rx="12" fill="#ddd6fe"/><text x="720" y="266" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" fill="#2e1065">Metaspace / Native</text>
+<rect x="620" y="310" width="200" height="40" rx="12" fill="#ede9fe"/><text x="720" y="336" text-anchor="middle" font-family="Segoe UI,Arial" font-size="14" fill="#2e1065">Internals and JNI</text>
+</svg>

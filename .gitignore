@@ -1,0 +1,11 @@
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Build outputs
+build/
+target/
+dist/
+node_modules/

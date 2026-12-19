@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300">
+  <rect width="960" height="300" rx="24" fill="#0f172a"/>
+  <text x="480" y="48" text-anchor="middle" font-family="Segoe UI,Arial" font-size="28" font-weight="700" fill="#f8fafc">Java Interview Preparation Roadmap</text>
+  <g font-family="Segoe UI,Arial" font-size="16" fill="#0f172a" text-anchor="middle">
+    <rect x="40" y="92" width="160" height="58" rx="12" fill="#38bdf8"/><text x="120" y="128">Core Java</text>
+    <rect x="230" y="92" width="160" height="58" rx="12" fill="#60a5fa"/><text x="310" y="128">JVM &amp; GC</text>
+    <rect x="420" y="92" width="160" height="58" rx="12" fill="#818cf8"/><text x="500" y="128">Concurrency</text>
+    <rect x="610" y="92" width="160" height="58" rx="12" fill="#a78bfa"/><text x="690" y="128">Spring</text>
+    <rect x="800" y="92" width="120" height="58" rx="12" fill="#c084fc"/><text x="860" y="128">Systems</text>
+  </g>
+  <g stroke="#94a3b8" stroke-width="4" marker-end="url(#arrow)"><line x1="200" y1="121" x2="225" y2="121"/><line x1="390" y1="121" x2="415" y2="121"/><line x1="580" y1="121" x2="605" y2="121"/><line x1="770" y1="121" x2="795" y2="121"/></g>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker></defs>
+  <text x="480" y="205" text-anchor="middle" font-family="Segoe UI,Arial" font-size="18" fill="#cbd5e1">Master fundamentals → explain internals → practice trade-offs</text>
+  <text x="480" y="250" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" fill="#94a3b8">Fundamentals • Backend • Distributed Systems • Delivery • System Design</text>
+</svg>

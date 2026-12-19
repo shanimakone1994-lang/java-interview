@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+<rect width="1100" height="620" rx="24" fill="#f8fafc"/><text x="550" y="48" text-anchor="middle" font-family="Segoe UI,Arial" font-size="28" font-weight="700" fill="#0f172a">Kafka in Simple Words</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 10,5 0,10 z" fill="#475569"/></marker></defs>
+<g font-family="Segoe UI,Arial" font-size="16" fill="#0f172a">
+<rect x="40" y="150" width="220" height="100" rx="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="3"/><text x="150" y="190" text-anchor="middle" font-size="19" font-weight="700">Producer</text><text x="150" y="220" text-anchor="middle">Creates an event</text>
+<rect x="440" y="100" width="320" height="260" rx="18" fill="#ede9fe" stroke="#8b5cf6" stroke-width="3"/><text x="600" y="140" text-anchor="middle" font-size="19" font-weight="700">Kafka Topic: orders.created</text>
+<g><rect x="475" y="170" width="250" height="48" rx="8" fill="#c4b5fd"/><text x="600" y="200" text-anchor="middle">Partition 0: order-101</text><rect x="475" y="225" width="250" height="48" rx="8" fill="#ddd6fe"/><text x="600" y="255" text-anchor="middle">Partition 1: order-102</text><rect x="475" y="280" width="250" height="48" rx="8" fill="#c4b5fd"/><text x="600" y="310" text-anchor="middle">Partition 2: order-103</text></g>
+<rect x="880" y="150" width="180" height="100" rx="16" fill="#dcfce7" stroke="#22c55e" stroke-width="3"/><text x="970" y="190" text-anchor="middle" font-size="19" font-weight="700">Consumer Group</text><text x="970" y="220" text-anchor="middle">Process records</text>
+<rect x="880" y="300" width="180" height="90" rx="16" fill="#fef3c7" stroke="#eab308" stroke-width="3"/><text x="970" y="335" text-anchor="middle" font-size="18" font-weight="700">Your Service</text><text x="970" y="362" text-anchor="middle">Commit offset after work</text>
+<rect x="440" y="430" width="320" height="110" rx="16" fill="#fee2e2" stroke="#ef4444" stroke-width="3"/><text x="600" y="470" text-anchor="middle" font-size="19" font-weight="700">Key rule</text><text x="600" y="500" text-anchor="middle">Same key → same partition</text><text x="600" y="525" text-anchor="middle">One consumer in a group → one partition</text>
+</g>
+<g stroke="#475569" stroke-width="4" fill="none" marker-end="url(#a)"><line x1="260" y1="200" x2="430" y2="200"/><line x1="760" y1="200" x2="870" y2="200"/><line x1="970" y1="250" x2="970" y2="290"/><line x1="440" y1="470" x2="260" y2="250"/></g>
+<text x="550" y="590" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" fill="#64748b">Offset = read position  •  Partition = processing unit  •  Consumer group = shared work</text>
+</svg>

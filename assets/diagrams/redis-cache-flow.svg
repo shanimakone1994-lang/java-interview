@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520">
+<rect width="1000" height="520" rx="24" fill="#f8fafc"/><text x="500" y="48" text-anchor="middle" font-family="Segoe UI,Arial" font-size="28" font-weight="700" fill="#0f172a">Redis Cache-Aside Flow</text>
+<defs><marker id="r" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 10,5 0,10 z" fill="#475569"/></marker></defs>
+<g font-family="Segoe UI,Arial" font-size="17" fill="#0f172a">
+<rect x="60" y="170" width="220" height="110" rx="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="3"/><text x="170" y="210" text-anchor="middle" font-size="20" font-weight="700">Java Application</text><text x="170" y="242" text-anchor="middle">Get customer 42</text>
+<rect x="390" y="170" width="220" height="110" rx="16" fill="#fee2e2" stroke="#ef4444" stroke-width="3"/><text x="500" y="210" text-anchor="middle" font-size="20" font-weight="700">Redis Cache</text><text x="500" y="242" text-anchor="middle">Fast temporary copy</text>
+<rect x="720" y="170" width="220" height="110" rx="16" fill="#dcfce7" stroke="#22c55e" stroke-width="3"/><text x="830" y="210" text-anchor="middle" font-size="20" font-weight="700">PostgreSQL</text><text x="830" y="242" text-anchor="middle">Durable source</text>
+<rect x="390" y="355" width="220" height="85" rx="16" fill="#fef3c7" stroke="#eab308" stroke-width="3"/><text x="500" y="390" text-anchor="middle" font-weight="700">Cache Miss</text><text x="500" y="418" text-anchor="middle">Load DB → save → return</text>
+</g>
+<g stroke="#475569" stroke-width="4" fill="none" marker-end="url(#r)"><line x1="280" y1="210" x2="380" y2="210"/><line x1="610" y1="210" x2="710" y2="210"/><line x1="500" y1="280" x2="500" y2="345"/><line x1="720" y1="250" x2="610" y2="250"/></g>
+<text x="330" y="145" font-family="Segoe UI,Arial" font-size="14" fill="#64748b">1. Ask cache</text><text x="650" y="145" font-family="Segoe UI,Arial" font-size="14" fill="#64748b">2. Miss: read source</text><text x="500" y="475" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" fill="#64748b">Cache is fast and disposable • Database remains authoritative</text>
+</svg>
