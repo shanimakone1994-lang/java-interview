@@ -19,6 +19,7 @@ This page is the central navigation point for the complete Java interview prepar
 - [🗺️ Study and Practice Resources](#study-and-practice-resources)
 - [📚 References](#references)
 - [☕ Java 8, 17 & 21 Features](#java-8-17-21-features)
+- [🧑‍💼 Senior Java Engineer Guide](#senior-java-engineer-guide)
 
 ## <a id="overview"></a>🎯 Overview
 
@@ -88,6 +89,7 @@ Follow the groups in order: core Java first, then advanced runtime topics, desig
 
 | Topic | Quick Guide | Complete Guide |
 |---|---|---|
+| Reference-site concept map | [Java Concept of the Day coverage map](topics/java-concepts-coverage.md) | — |
 | Java basics | [Java Basics](topics/java-basics.md) | — |
 | OOP and SOLID | [OOP & SOLID](topics/oop-solid.md) | [OOP & SOLID](complete/18-oop-solid.md) |
 | Collections | [Collections](topics/collections.md) | [Collections](complete/04-collections.md) |
@@ -150,6 +152,7 @@ Follow the groups in order: core Java first, then advanced runtime topics, desig
 | Observability | [Observability](topics/observability.md), [OpenTelemetry with Spring Boot](topics/opentelemetry-spring-boot.md) | — |
 | Build and CI/CD | [Build & CI/CD](topics/build-cicd.md) | — |
 | System design | [System Design](topics/system-design.md) | — |
+| Generative AI | [Retrieval-Augmented Generation (RAG)](topics/rag.md), [Spring AI RAG example project](topics/spring-ai-rag.md) | — |
 | Coding practice | [Coding Practice](topics/coding-practice.md) | — |
 
 ## <a id="diagrams-and-images"></a>🖼️ Diagrams and Images
@@ -187,6 +190,7 @@ Follow the groups in order: core Java first, then advanced runtime topics, desig
 | [Apache Kafka Documentation](https://kafka.apache.org/documentation/) | Topics, partitions, consumer groups, offsets, replication, and delivery semantics | Complete Kafka guide and Kafka architecture diagram |
 | [Redis Documentation](https://redis.io/docs/latest/) | Redis data structures, persistence, clustering, caching, and operations | Complete Redis guide and cache-aside diagram |
 | [Kubernetes Documentation](https://kubernetes.io/docs/) | Pods, Services, probes, Deployments, scaling, Secrets, and networking | Docker/Kubernetes guide and backend architecture diagram |
+| [Java Concept of the Day](https://javaconceptoftheday.com/) | Java language, collections, concurrency, JVM, Java releases, JDBC, Spring, and coding-practice topic discovery | [Original concept coverage map](topics/java-concepts-coverage.md) plus the linked Java and backend guides |
 
 > **Coverage statement:** The repository uses these sources for topic discovery and validation. The 538-question library is organized as one original, duplicate-free question set; it does not copy or reproduce complete answer sets from source repositories.
 
@@ -213,5 +217,12 @@ Follow the groups in order: core Java first, then advanced runtime topics, desig
 
 - [Open the full Java 8, 17, and 21 guide](topics/java-versions-8-17-21.md)
 - [Official Java documentation](https://docs.oracle.com/en/java/)
+
+## <a id="senior-java-engineer-guide"></a>🧑‍💼 Senior Java Engineer Guide
+
+- [Senior Java Engineer — Complete Interview Guide](topics/senior-java-engineer.md)
+- [Study plan](study-plan.md)
+- [Coding practice](topics/coding-practice.md)
+- [System design](topics/system-design.md)
 
 <div align="right"><a href="../README.md">🏠 Back to README</a></div>

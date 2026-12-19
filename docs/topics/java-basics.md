@@ -118,6 +118,18 @@ Java always passes arguments by value. For an object argument, the copied value 
 
 Only `public` or package-private top-level classes are allowed. Prefer the least visibility that meets the API requirement; encapsulation is more than adding getters and setters, and setters should preserve the object's invariants.
 
+### Packages, enums, nested types, and metadata
+
+- **Packages** group related types and provide a namespace and package-level access boundary. The `package` declaration must match the source layout convention; imports make types available by simple name but do not copy or load them.
+- **Enums** define a closed set of named instances. They can have fields, constructors, and methods, making them safer than integer or string constants. Use `EnumSet` or `EnumMap` for enum-keyed data when appropriate.
+- **Nested types** are declared inside another type. A static nested class has no implicit outer-instance reference; a non-static inner class does. Local and anonymous classes have narrower scope. Prefer a lambda over an anonymous class for a simple functional-interface implementation.
+- **Annotations** attach structured metadata to declarations. `@Retention` controls whether metadata is available only in source, in class files, or at runtime; `@Target` restricts where it can be used. An annotation has no behavior by itself—compilers, frameworks, or annotation processors interpret it.
+- **Reflection** inspects or invokes types and members at runtime. It is useful for frameworks and tooling, but it weakens compile-time guarantees and can encounter access restrictions, especially across Java modules. Prefer ordinary interfaces and direct calls for application logic.
+
+### Type conversions and casts
+
+Widening primitive conversions are generally implicit when they preserve the language's permitted range relationship; narrowing conversions require a cast and may lose information. Reference upcasts are safe and implicit. A downcast is checked at runtime and can throw `ClassCastException`; use pattern matching with `instanceof` where supported by the project's Java version. Casting does not transform an object's runtime class. Boxing and unboxing convert between primitive values and wrappers, and unboxing `null` throws `NullPointerException`.
+
 ### Arrays and traversal
 
 An array is a fixed-length object whose elements all have the declared component type. Its valid indexes are `0` through `length - 1`; elements receive type-appropriate default values. Use `array.length` (a field) rather than `length()`. Arrays can hold primitives or references; a reference array can still throw `ArrayStoreException` when its runtime component type rejects an assigned value.

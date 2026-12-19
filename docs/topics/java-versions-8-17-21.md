@@ -254,7 +254,7 @@ String first = names.getFirst();
 String last = names.getLast();
 ```
 
-These APIs are helpful for ordered collections; they do not make unordered collections such as `HashSet` ordered.
+These APIs are helpful for ordered collections; they do not make unordered collections such as `HashSet` ordered. See [Collections hierarchy and internal structures](collections.md#13-what-are-sequenced-collections-in-java-21) for examples and cache/concurrency comparisons.
 
 ### 5. Generational ZGC
 
