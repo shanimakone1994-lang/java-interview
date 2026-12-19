@@ -52,6 +52,93 @@ Java has primitive values and static methods, so everything is not represented s
 
 Source code is parsed and compiled by `javac` into bytecode in `.class` files. The JVM loads classes, verifies and resolves bytecode, then interprets or JIT-compiles hot code to native instructions.
 
+## More Core Java fundamentals
+
+The following revision notes add practical topics from the supplied Core Java reference. They are grouped by concept rather than copied as a second, repetitive question catalog.
+
+### Program entry point and arguments
+
+The conventional application entry point is `public static void main(String[] args)`. The launcher supplies command-line arguments as strings; validate the count and parse values before using them. Quoting and argument splitting are performed by the shell or launcher environment, so an argument containing spaces should be quoted appropriately for that environment.
+
+```java
+public class Sum {
+    public static void main(String[] args) {
+        if (args.length != 2) {
+            System.err.println("Usage: Sum <integer> <integer>");
+            return;
+        }
+
+        try {
+            int left = Integer.parseInt(args[0]);
+            int right = Integer.parseInt(args[1]);
+            System.out.println(Math.addExact(left, right));
+        } catch (NumberFormatException | ArithmeticException ex) {
+            System.err.println("Provide two valid integers whose sum fits in int.");
+        }
+    }
+}
+```
+
+Use command-line arguments for values known at launch and `Scanner` or another input API for interactive input. `Scanner.next()` reads a token, while `nextLine()` reads the rest of a line; after token-based numeric reads, consume the pending line separator before expecting a full line. For high-volume input, `BufferedReader` is often more efficient, but parsing and validation are then explicit. Closing a `Scanner` wrapping `System.in` also closes that input stream, so manage its lifetime at the application boundary.
+
+### Identifiers, variables, and scope
+
+Java identifiers are case-sensitive and cannot be reserved keywords. Use readable conventions: `UpperCamelCase` for types, `lowerCamelCase` for methods and variables, `UPPER_SNAKE_CASE` for constants, and lowercase package names. Although `$` and `_` can appear in identifiers, avoid them in ordinary names; a single underscore is not a valid identifier in modern Java.
+
+Local variables and parameters are scoped to their method or block and must be definitely assigned before use. Instance fields belong to objects; static fields belong to the class/runtime lifecycle. Do not rely on simplified “stack versus heap” descriptions as a language guarantee: the JVM may optimize storage, while the Java language specifies lifetime, scope, and visibility behavior. `static` also does not make mutable state thread-safe.
+
+`this` refers to the current object in an instance context and is commonly used to disambiguate a field from a parameter. A local variable or parameter can shadow a field. A `final` reference cannot be reassigned, but the object it references may still be mutable. `var` (Java 10+) is local-variable type inference, not dynamic typing; the inferred type remains fixed and `var` cannot replace a field or method parameter type.
+
+### Primitive values, wrappers, and numeric safety
+
+Java has eight primitive types: `byte`, `short`, `int`, `long`, `float`, `double`, `char`, and `boolean`. Wrapper types such as `Integer` and `Boolean` are objects and can be used with generics; unboxing a null wrapper throws `NullPointerException`. Integer arithmetic can overflow silently, while floating-point values are approximate. Use `BigDecimal` or integer minor units for exact monetary calculations, and compare floating-point values using a domain-appropriate tolerance.
+
+`char` represents one UTF-16 code unit, not necessarily a complete Unicode code point; some characters require a surrogate pair. Prefer code-point-aware APIs when processing arbitrary Unicode text. Compare wrapper values by value methods such as `equals`, not `==`, because caching and identity are not a value-comparison contract.
+
+### Operators and control flow
+
+`&&` and `||` short-circuit: the right operand is skipped when the result is already determined. `&` and `|` on booleans evaluate both operands and also have bitwise meanings for integral values. Avoid side effects in conditions. For integral division, the fractional part is discarded; integer division by zero throws, while floating-point division follows IEEE 754 behavior. Parentheses improve clarity where precedence is not obvious.
+
+Use braces for conditional and loop bodies, even when there is one statement; this prevents dangling-`else` mistakes and accidental empty loop bodies. A `while` loop checks before each iteration, while `do-while` executes at least once. `break` exits the nearest loop or switch, `continue` skips to the next loop iteration, and `return` exits the method. Labeled control flow exists, but extracting a method is often clearer than breaking out of several nested loops.
+
+Traditional `switch` statements can fall through when `break` is omitted. Modern switch expressions use arrow labels, avoid accidental fall-through, and can return a value. The allowed selector types and newer pattern-matching features depend on the Java language version; use a project's configured release level rather than assuming every syntax works on Java 8.
+
+### Methods, access, and polymorphism
+
+A method signature consists of its name and parameter types in order; the return type alone cannot distinguish overloads. Overloading selects among parameter lists at compile time. Overriding supplies a compatible instance-method implementation in a subtype and dispatches based on the runtime object. Static methods are hidden rather than overridden, and private methods are not inherited for overriding. An override cannot reduce the visibility of the method it replaces.
+
+Java always passes arguments by value. For an object argument, the copied value is a reference: a method may mutate the referenced object, but reassigning its parameter does not reassign the caller's variable. Varargs (`type... values`) are received as an array and must be the final parameter. Recursive methods need a base case and must account for stack-depth limits.
+
+| Access level | Same class | Same package | Subclass in another package | Unrelated package |
+| --- | --- | --- | --- | --- |
+| `private` | Yes | No | No | No |
+| package-private (no modifier) | Yes | Yes | No | No |
+| `protected` | Yes | Yes | Yes, subject to protected-access rules | No |
+| `public` | Yes | Yes | Yes | Yes |
+
+Only `public` or package-private top-level classes are allowed. Prefer the least visibility that meets the API requirement; encapsulation is more than adding getters and setters, and setters should preserve the object's invariants.
+
+### Arrays and traversal
+
+An array is a fixed-length object whose elements all have the declared component type. Its valid indexes are `0` through `length - 1`; elements receive type-appropriate default values. Use `array.length` (a field) rather than `length()`. Arrays can hold primitives or references; a reference array can still throw `ArrayStoreException` when its runtime component type rejects an assigned value.
+
+```java
+import java.util.Arrays;
+
+int[] values = { 7, 2, 9, 2 };
+Arrays.sort(values);
+System.out.println(Arrays.toString(values)); // [2, 2, 7, 9]
+
+int[] copy = Arrays.copyOf(values, values.length);
+System.out.println(Arrays.equals(values, copy)); // true
+```
+
+Use an enhanced `for` loop for straightforward element traversal and an indexed loop when the position matters. Assigning `int[] alias = values` copies only the reference, not the array. Use `Arrays.copyOf`, `clone`, or `System.arraycopy` for a shallow array copy. Two-dimensional Java arrays are arrays of arrays and may be jagged. Prefer collections when the number of elements must grow or shrink dynamically.
+
+### Strings and follow-up reading
+
+`String` is immutable, so transformations return a value that must be captured. Use `equals` for content comparison, not `==`. `StringBuilder` is suitable for repeated single-threaded construction; `StringBuffer` synchronizes individual methods but does not make a multi-call workflow atomic. Use explicit charsets such as `StandardCharsets.UTF_8` when converting between text and bytes. For detailed String pooling, APIs, Unicode, and performance behavior, continue to the [complete String guide](../complete/12-string.md).
+
 ## Visual model
 
 ```mermaid

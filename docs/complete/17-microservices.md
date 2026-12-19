@@ -83,6 +83,96 @@ An API Gateway is a controlled entry point that can handle routing, TLS terminat
 
 **Pitfalls / follow-up:** Gateway aggregation can create latency fan-out, coupling, and a single deployment bottleneck.
 
+### Practical example: route two Spring services through one gateway
+
+A local development setup can run a User service on port `8081`, an Order service on `8082`, and a Spring Cloud Gateway on `8080`. The client calls only the gateway; path predicates route each request to the matching service. For example, `/users/**` goes to User service and `/orders/**` goes to Order service. The services can expose their own REST controllers, while the gateway owns ingress routing and cross-cutting filters.
+
+For Spring Boot applications, Spring Cloud Gateway is the current Spring-native gateway option. Select a Spring Cloud release train compatible with the project's Spring Boot version and import its dependency-management BOM; do not copy arbitrary Spring Cloud versions into a Boot project. The following is a minimal local-routing example using the WebFlux gateway starter and `application.yml`:
+
+```yaml
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: user-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/users/**
+        - id: order-service
+          uri: http://localhost:8082
+          predicates:
+            - Path=/orders/**
+```
+
+Run the three applications with their own configured ports, then test `GET http://localhost:8080/users` and `GET http://localhost:8080/orders`. The gateway forwards the original path by default; add an explicit `StripPrefix` or `RewritePath` filter only if the downstream service expects a different path. In production, replace fixed local URLs with service discovery or platform routing, configure timeouts and bounded retries intentionally, and expose health and route metrics.
+
+The gateway can apply authentication, rate limiting, request/response headers, observability, and error mapping through filters. This does not eliminate service-level authorization: downstream services should still enforce access to their own resources, especially when they can be reached through internal paths other than the public gateway. Avoid logging credentials, bearer tokens, or sensitive payloads.
+
+Netflix Zuul 1, `@EnableZuulProxy`, Ribbon, and Hystrix are legacy Spring Cloud-era technologies and should be treated as historical context rather than a new-project recipe. Modern designs generally use Spring Cloud Gateway and dedicated, maintained resilience components. Do not copy the PDF's `@EnableZuulProxy` setup or assume Ribbon/Hystrix are automatically present in current Spring Boot projects.
+
+### Gateway overview image
+
+![API Gateway overview illustration](../../assets/images/api-gateway-pdf/gateway-overview.png)
+
+### User Service setup
+
+#### Project structure
+
+![User Service project structure](../../assets/images/api-gateway-pdf/user-service-project-structure.png)
+
+![User Service project files](../../assets/images/api-gateway-pdf/user-service-project-files.png)
+
+#### Application and controller
+
+![User Service Spring Boot application class](../../assets/images/api-gateway-pdf/user-service-application-class.png)
+
+![User Service REST controller](../../assets/images/api-gateway-pdf/user-service-controller.png)
+
+#### Configuration and dependencies
+
+![User Service application configuration](../../assets/images/api-gateway-pdf/user-service-configuration.png)
+
+![User Service Maven dependencies](../../assets/images/api-gateway-pdf/user-service-dependencies.png)
+
+### Order Service setup
+
+#### Project structure and application
+
+![Order Service project structure](../../assets/images/api-gateway-pdf/order-service-project-structure.png)
+
+![Order Service Spring Boot application class](../../assets/images/api-gateway-pdf/order-service-application-class.png)
+
+#### Controller and configuration
+
+![Order Service REST controller](../../assets/images/api-gateway-pdf/order-service-controller.png)
+
+![Order Service application configuration](../../assets/images/api-gateway-pdf/order-service-configuration.png)
+
+#### Dependencies
+
+![Order Service Maven dependencies](../../assets/images/api-gateway-pdf/order-service-dependencies.png)
+
+### API Gateway implementation
+
+#### Application class
+
+![API Gateway Spring Boot application class](../../assets/images/api-gateway-pdf/gateway-application-class.png)
+
+![API Gateway project implementation](../../assets/images/api-gateway-pdf/gateway-project-implementation.png)
+
+#### Route configuration and dependencies
+
+![API Gateway route configuration](../../assets/images/api-gateway-pdf/gateway-route-configuration.png)
+
+![API Gateway Maven dependencies](../../assets/images/api-gateway-pdf/gateway-dependencies.png)
+
+### Run and test the services
+
+![Local service startup and gateway test instructions](../../assets/images/api-gateway-pdf/service-startup-and-testing.png)
+
 ## 10. Sharding
 Sharding divides a dataset or workload across multiple independent storage or compute units. It improves capacity and isolates hot subsets, but it creates cross-shard routing, rebalancing, and transaction complexity. A shard key should match common access patterns and distribute load evenly. Poor shard selection can concentrate traffic or make cross-service queries expensive.
 

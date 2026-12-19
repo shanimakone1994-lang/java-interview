@@ -98,4 +98,48 @@ Common anti-patterns include God objects, spaghetti control flow, copy-paste inh
 **Depth:** Junior: recognize. Middle: refactor. Senior: architecture.
 **Pitfalls / follow-up:** A pattern implementation can itself become over-engineered.
 
+## Pattern selection and practical reference
+
+The pattern examples below expand the catalog without adding duplicate numbered interview questions. They are design tools, not mandatory architecture. Start with the change or complexity you need to isolate, then choose the simplest implementation that preserves the required behavior.
+
+![Design pattern selection by the type of change to isolate](../../assets/diagrams/design-pattern-selection.svg)
+
+### Creational patterns
+
+| Pattern | Intent and good fit | Java / framework connection | Main caution |
+| --- | --- | --- | --- |
+| Singleton | One application-wide instance when that lifecycle is genuinely required | Enum singleton; initialization-on-demand holder; container-managed singleton scope | Global mutable state harms testing and concurrency; a pool is usually managed by a dedicated library/container, not implemented as a hand-written singleton. |
+| Factory Method | Let a creator subtype or implementation choose one product type | Framework extension points and provider methods | A simple factory conditional is not automatically the GoF Factory Method pattern. |
+| Abstract Factory | Create compatible families of related objects behind one factory contract | Theme-specific UI controls or cloud/provider-specific clients | Avoid one giant factory for unrelated product families. |
+| Builder | Assemble an object with required and optional values while validating invariants | Immutable request/configuration objects; fluent builders | Copy mutable inputs; do not expose credentials in `toString()` or logs. |
+| Prototype | Create configured copies from an existing template | Copy constructors or explicit copy methods | Define shallow/deep-copy semantics; Java's `Cloneable` mechanism is often less clear than an explicit copy API. |
+
+### Structural patterns
+
+| Pattern | Intent and good fit | Java / framework connection | Main caution |
+| --- | --- | --- | --- |
+| Adapter | Translate one interface/data contract to another expected by a client | `InputStreamReader` adapts bytes to characters; integration adapters wrap legacy APIs | Validate units, encoding, nullability, and error mapping during conversion. |
+| Decorator | Add responsibilities by wrapping the same component interface | Java I/O streams; servlet/security filter chains | Wrapper order changes behavior; too many layers can obscure failures. |
+| Facade | Offer a simpler operation over a coordinated subsystem | A checkout application service can coordinate inventory, payment, and shipping APIs | Do not mistake a facade for a distributed transaction; use workflow/state tracking for cross-service failure and compensation. |
+| Proxy | Control access to a subject while preserving its interface | Spring AOP, transaction/cache proxies, ORM lazy-loading proxies | Proxy boundaries matter; self-invocation may bypass proxy advice, and authorization must not rely solely on a public gateway. |
+| Composite | Treat a leaf and a tree of components uniformly | File/directory trees, UI component hierarchies | Recursive traversal needs cycle/depth safeguards if graphs can be malformed. |
+
+### Behavioral patterns
+
+| Pattern | Intent and good fit | Java / framework connection | Main caution |
+| --- | --- | --- | --- |
+| Strategy | Swap a cohesive algorithm without a large conditional | `Comparator`, pricing policies, compression or validation policies | Keep each strategy's contract consistent; a few fixed branches may be simpler as a switch. |
+| Observer | Notify subscribers about an in-process event or state change | Listener APIs, Spring application events, UI events | Define synchronous/asynchronous delivery, error isolation, ordering, and listener lifecycle. Distributed messaging adds delivery and duplication concerns. |
+| Command | Represent an action as data that can be queued, logged, retried, or undone | Job queues, editor actions, task dispatch | Undo requires enough prior state; retries need idempotency and authorization checks. |
+| State | Delegate behavior to state-specific objects as an entity transitions | Order lifecycle or protocol state machine | Define legal transitions and persist state when recovery across process restarts is required. |
+| Template Method | Fix an algorithm skeleton while subclasses implement selected steps | Framework lifecycle hooks; JDBC helper templates | Prefer composition/strategy when subclass variation creates fragile inheritance. |
+
+The PDF also references Chain of Responsibility and related patterns in its takeaways. A chain passes a request through ordered handlers until one handles it or the chain ends; servlet filters and middleware are common examples. Kafka dead-letter routing is a failure-handling technique, not by itself a Chain of Responsibility implementation. Likewise, producer/consumer messaging is not necessarily the Observer pattern: use Observer for in-process subscription semantics and describe broker delivery, durability, and consumer groups separately.
+
+### Applying patterns in Spring and Java systems
+
+Spring uses or enables familiar design ideas: dependency injection reduces ad-hoc construction and global Singleton use; bean factories create objects; proxies support transactions and AOP; template APIs simplify repetitive infrastructure work; application events notify in-process listeners; and filter/interceptor chains apply ordered cross-cutting behavior. These are pattern similarities or framework implementations, not a requirement to wrap every Spring component in a hand-built GoF class.
+
+Prefer composition when behavior must be mixed and tested independently. Strategy, Command, and state-specific handlers can improve unit testing because behavior is isolated behind small contracts. Validate the benefit against extra types, indirection, configuration, and runtime failure modes. Follow Open/Closed Principle where stable variation exists, but do not design for speculative future changes.
+
 <div align="right"><a href="../topic-index.md">⬅️ Back to Topic Index</a></div>

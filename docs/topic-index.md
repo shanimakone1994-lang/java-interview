@@ -82,7 +82,7 @@ Follow the groups in order: core Java first, then advanced runtime topics, desig
 
 **Total: 538 questions across 21 topic groups.**
 
-**Supplemental practice:** [45 senior Java 8 Stream coding questions with solutions](complete/22-senior-java-stream-coding.md). This extra practice set is not included in the 538-question catalog total.
+**Supplemental practice:** [48 senior Java 8 Stream coding questions with solutions](complete/22-senior-java-stream-coding.md). This extra practice set is not included in the 538-question catalog total.
 
 ## <a id="core-java-study-guides"></a>☕ Core Java Study Guides
 

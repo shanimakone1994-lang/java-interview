@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="590" viewBox="0 0 1100 590" role="img" aria-labelledby="title desc">
+  <title id="title">Design pattern selection</title>
+  <desc id="desc">Choose a design pattern category based on what varies: object creation, interface or composition, or algorithm, state, or notification. Each category lists relevant Java patterns.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #172033; }
+      .title { font-size: 25px; font-weight: 700; }
+      .head { font-size: 19px; font-weight: 700; }
+      .body { font-size: 16px; }
+      .question { fill: #eff6ff; stroke: #2563eb; }
+      .creative { fill: #ecfdf5; stroke: #059669; }
+      .structural { fill: #fff7ed; stroke: #ea580c; }
+      .behavioral { fill: #f5f3ff; stroke: #7c3aed; }
+      .node { stroke-width: 2; rx: 12; }
+      .edge { fill: none; stroke: #64748b; stroke-width: 2; marker-end: url(#arrow); }
+      .branch { fill: #475569; font-size: 14px; font-weight: 600; }
+    </style>
+  </defs>
+
+  <text class="title" x="550" y="42" text-anchor="middle">Choose a pattern by the change you need to isolate</text>
+
+  <rect class="node question" x="400" y="72" width="300" height="68"/>
+  <text class="head" x="550" y="113" text-anchor="middle">What varies?</text>
+
+  <path class="edge" d="M 470 140 C 410 170, 230 170, 190 205"/>
+  <path class="edge" d="M 550 140 L 550 205"/>
+  <path class="edge" d="M 630 140 C 690 170, 870 170, 910 205"/>
+  <text class="branch" x="300" y="177" text-anchor="middle">Object creation</text>
+  <text class="branch" x="550" y="180" text-anchor="middle">Interface / composition</text>
+  <text class="branch" x="800" y="177" text-anchor="middle">Algorithm / state / notification</text>
+
+  <rect class="node creative" x="35" y="205" width="310" height="330"/>
+  <text class="head" x="190" y="245" text-anchor="middle">Creational</text>
+  <text class="body" x="65" y="292">Factory Method</text>
+  <text class="body" x="65" y="330">Abstract Factory</text>
+  <text class="body" x="65" y="368">Builder</text>
+  <text class="body" x="65" y="406">Singleton</text>
+  <text class="body" x="65" y="444">Prototype</text>
+  <text class="body" x="65" y="495" fill="#475569">Control how objects are created</text>
+
+  <rect class="node structural" x="395" y="205" width="310" height="330"/>
+  <text class="head" x="550" y="245" text-anchor="middle">Structural</text>
+  <text class="body" x="425" y="292">Adapter</text>
+  <text class="body" x="425" y="330">Facade</text>
+  <text class="body" x="425" y="368">Decorator</text>
+  <text class="body" x="425" y="406">Proxy</text>
+  <text class="body" x="425" y="444">Composite</text>
+  <text class="body" x="425" y="495" fill="#475569">Compose objects and interfaces</text>
+
+  <rect class="node behavioral" x="755" y="205" width="310" height="330"/>
+  <text class="head" x="910" y="245" text-anchor="middle">Behavioral</text>
+  <text class="body" x="785" y="292">Strategy</text>
+  <text class="body" x="785" y="330">Observer</text>
+  <text class="body" x="785" y="368">Command</text>
+  <text class="body" x="785" y="406">State</text>
+  <text class="body" x="785" y="444">Template Method</text>
+  <text class="body" x="785" y="495" fill="#475569">Organize behavior and interaction</text>
+
+  <text x="550" y="570" text-anchor="middle" font-size="14" fill="#475569">Use a pattern only when it solves a real design problem; prefer the simplest adequate design.</text>
+</svg>

@@ -12,6 +12,8 @@ Use SVG images for portable, readable diagrams. Mermaid source blocks in topic p
 | `diagrams/kafka-architecture.svg` | Kafka topic, partition, consumer, and offset overview |
 | `diagrams/redis-cache-flow.svg` | Redis cache-aside architecture and Java flow |
 | `diagrams/reference-learning-map.svg` | Mapping from reference sources to Java interview guide topics |
+| `diagrams/design-pattern-selection.svg` | Visual guide for choosing a pattern category based on what varies |
+| `images/api-gateway-pdf/` | 17 API Gateway example PNGs, organized by service and implementation section in the complete Microservices guide |
 | `../docs/topics/java-versions-8-17-21.md` | Detailed Java 8, 17, and 21 features with examples |
 
 To add an image:

@@ -143,14 +143,14 @@ Wrap a collection with `Collections.synchronizedList`, and synchronize iteration
 ## 24. Iterator vs ListIterator
 Iterator traverses any Collection and supports remove. ListIterator is list-specific and supports bidirectional traversal and element/index operations. Both detect fail-fast structural changes in many implementations. Use iterator remove for a collection-safe removal.
 **Mechanism / example:** `it.remove()` removes the last iterated element.
-**Depth:** Junior: capabilities. Middle: removal. Senior: fail-safe.
+**Depth:** Junior: capabilities. Middle: removal. Senior: concurrency semantics.
 **Pitfalls / follow-up:** Collection `remove` during iteration is unsafe in fail-fast iterators.
 
-## 25. Fail-fast vs fail-safe
-Fail-fast iterators detect structural modification and throw `ConcurrentModificationException`. Fail-safe or snapshot iterators avoid that exception but may not reflect live data. Concurrent collection iterators are weakly consistent. The choice determines whether stale or failing iteration is preferable.
-**Mechanism / trade-off:** Detection versus stable snapshot.
+## 25. Fail-fast, snapshot, and weakly consistent iterators
+Fail-fast is a best-effort attempt to detect structural modification and may throw `ConcurrentModificationException`; it is not a concurrency guarantee. “Fail-safe” is informal terminology, not a standard Java category. `CopyOnWriteArrayList` iterators are snapshot-based, while `ConcurrentHashMap` iterators are weakly consistent and may reflect some concurrent updates without representing one atomic snapshot.
+**Mechanism / trade-off:** Best-effort detection versus snapshot or weakly consistent traversal.
 **Depth:** Junior: exceptions. Middle: weak consistency. Senior: algorithms.
-**Pitfalls / follow-up:** Fail-fast is a detection mechanism, not a concurrency guarantee.
+**Pitfalls / follow-up:** Fail-fast is a detection mechanism, not a concurrency guarantee; choose concurrent iteration semantics deliberately.
 
 ## 26. ConcurrentModificationException
 This exception occurs when fail-fast iteration detects that a collection changed structurally outside the iterator. It can happen in one thread or across threads. Use iterator remove or collect updates and apply them after iteration. It should not be caught to silently continue in production.
@@ -181,5 +181,109 @@ Collections support add/remove, contains, iteration, bulk operations, size, and 
 **Mechanism / trade-off:** Interface operations versus implementation-specific methods.
 **Depth:** Junior: common API. Middle: bulk. Senior: performance.
 **Pitfalls / follow-up:** `addAll` and `removeAll` may behave unexpectedly with null or mutable elements.
+
+## Expanded collection reference
+
+### Why the Collections Framework exists
+
+An array has a fixed length and can store one declared element type. An `Object[]` can hold different reference types, but still has fixed length and gives up much of compile-time type safety. The Collections Framework provides resizable, reusable data structures and common interfaces for adding, removing, searching, sorting, and traversing values. Prefer generics such as `List<Student>` over raw collections or `List<Object>` when the element type is known.
+
+The framework's core hierarchy is `Iterable` → `Collection` → `List`, `Set`, and `Queue`; `Deque` extends `Queue`. `Map` is a separate hierarchy because it stores key/value entries rather than individual elements. `Collection` is an interface, `Collections` is the `java.util` utility class with static algorithms and wrappers, and the Collections Framework is the broader set of interfaces, implementations, and algorithms.
+
+### List operations and traversal
+
+Common `List` operations include `add`, indexed `add`, `addAll`, `get`, `set`, `remove`, `contains`, `clear`, `isEmpty`, `size`, `indexOf`, `lastIndexOf`, and `retainAll`. `retainAll(other)` keeps only elements also found in `other`. Index operations can throw `IndexOutOfBoundsException`; `indexOf` returns `-1` when absent. Lists allow duplicates and preserve positional order; null support depends on the implementation.
+
+Use an indexed loop when indexes are needed, an enhanced `for` loop for ordinary read-only traversal, and `Iterator` when removing the current element during traversal. `ListIterator` is list-only and can move forward and backward, report indexes, and replace or add elements. `forEach` is convenient for actions, but should not be used to structurally modify the same collection from inside its callback.
+
+```java
+List<String> names = new ArrayList<>(Arrays.asList("Ada", "Lin", "Ada"));
+names.retainAll(Collections.singleton("Ada")); // [Ada, Ada]
+
+for (ListIterator<String> it = names.listIterator(names.size()); it.hasPrevious();) {
+	System.out.println(it.previous());
+}
+```
+
+`ArrayList` is a resizable array: indexed access is constant-time, while inserting or removing near the front or middle shifts later elements. It has no-argument, initial-capacity, and collection-copy constructors; supply a reasonable initial capacity when the expected size is known. The default logical capacity is commonly described as 10, though current implementations can defer allocating the backing array until the first insertion. `LinkedList` is a doubly linked list: it avoids shifting once a node/iterator position is reached, but finding an index still takes linear time and each node adds memory overhead. Thus, “LinkedList is faster for insertion” is incomplete; the position must already be known, and actual workloads should be measured.
+
+### Legacy list types and cursors
+
+`Vector` is a legacy synchronized resizable array. Its individual methods synchronize, but a sequence of calls is not automatically atomic. `Stack` extends `Vector` and models LIFO with `push`, `peek`, and `pop`; prefer `Deque` (commonly `ArrayDeque`) for new stack code. `Enumeration` is a legacy forward-only cursor associated with types such as `Vector` and `Hashtable`; use `Iterator` for modern collection traversal. `Iterator` is forward-only and broadly supported; `ListIterator` adds bidirectional list traversal.
+
+### Set behavior and sorted collections
+
+`HashSet` stores unique elements using hashing, does not promise iteration order, and permits one null element. It is backed by a `HashMap`; the default load factor is 0.75, and the default initial capacity is 16 (allocation may be deferred until insertion). `LinkedHashSet` preserves insertion order while providing hash-based membership. Both rely on stable `equals`/`hashCode` implementations while an element is stored.
+
+`TreeSet` is a `NavigableSet` backed by a balanced search tree (a red-black tree in standard implementations), not a general-purpose binary tree. It orders values by natural ordering or a supplied `Comparator` and supports navigation and range operations such as `lower`, `floor`, `ceiling`, `higher`, `headSet`, and `subSet`. Elements must be mutually comparable under the selected ordering. Natural-order `TreeSet` does not accept null; a custom comparator can support null only if it explicitly defines how null compares. A comparator that equates distinct values can cause one to be treated as a duplicate.
+
+### Queue and deque details
+
+The `Queue` API includes exception-throwing and non-throwing pairs: `add`/`offer`, `remove`/`poll`, and `element`/`peek`. The non-throwing forms report failure with `false` or `null` when the operation cannot be completed or the queue is empty. A FIFO queue processes the head first, but not every `Queue` implementation is FIFO.
+
+`PriorityQueue` exposes the least element according to its natural order or comparator at the head; it is not ordered by insertion and its iterator does not promise sorted traversal. Repeatedly call `poll()` to retrieve elements in priority order. `ArrayDeque` supports efficient operations at both ends and is a common non-blocking queue/stack choice; it rejects null elements. Blocking queues are intended for producer/consumer coordination and can provide bounded capacity and backpressure.
+
+### Map operations and implementation choices
+
+One map entry is a key/value pair. Keys are unique according to the map's key-comparison rule; putting an equivalent key replaces its value. Values may repeat. Core methods include `put`, `get`, `remove`, `containsKey`, `keySet`, `values`, `entrySet`, `clear`, `isEmpty`, and `size`. Prefer iterating `entrySet()` when both keys and values are needed, rather than looking up each value again by key. `get` returning null is ambiguous if null values are permitted; `containsKey` distinguishes absent keys from keys mapped to null.
+
+| Implementation | Ordering / comparison | Typical use and caveat |
+| --- | --- | --- |
+| `HashMap` | No guaranteed iteration order; `equals`/`hashCode` keys | General-purpose lookup; permits one null key and null values; not thread-safe. |
+| `LinkedHashMap` | Predictable insertion order, or access order when configured | Stable iteration and LRU-style building blocks; not thread-safe by itself. |
+| `TreeMap` | Sorted keys by natural order or comparator | Range and navigation queries; typically $O(\log n)$ operations. |
+| `Hashtable` | No guaranteed iteration order; legacy synchronized map | Legacy code; individual synchronization does not make multi-step workflows atomic. |
+| `ConcurrentHashMap` | No guaranteed iteration order; equality-based keys | Concurrent access and atomic per-key methods; rejects null keys and values. |
+| `IdentityHashMap` | Key identity (`==`) rather than `equals` | Specialized identity-based algorithms; not a drop-in replacement for ordinary maps. |
+| `WeakHashMap` | Equality-based keys held weakly | Entries may disappear after keys become otherwise unreachable; GC timing is nondeterministic. |
+
+Common `HashMap` defaults are an initial capacity of 16 and a load factor of 0.75; `HashSet` has matching defaults because it is backed by a map. Legacy `Hashtable` commonly starts with capacity 11 and load factor 0.75. These are starting/resizing policies, not limits on the number of entries.
+
+`HashMap` and `HashSet` performance depends on correct, stable `equals`/`hashCode` implementations. `TreeMap` and `TreeSet` use ordering comparison instead; if comparison returns zero for two keys/elements, the sorted collection treats them as equivalent even if `equals` says otherwise. Avoid mutating fields used for hashing or ordering while an object is stored in such a collection.
+
+### Sorting with natural and alternate orders
+
+`Comparable<T>.compareTo` defines a type's natural order. `Comparator<T>.compare` supplies an external order, allowing multiple policies without changing the model class. A negative result means the first value sorts before the second, zero means equivalent for that ordering, and a positive result means after. `Collections.sort` sorts a `List`; `Collections.reverse` reverses its current order. `List.sort` is also available.
+
+```java
+students.sort(Comparator.comparingInt(Student::getId));
+employees.sort(Comparator.comparingDouble(Employee::getSalary).reversed());
+employees.sort(Comparator.comparing(Employee::getName)
+		.thenComparingInt(Employee::getId));
+```
+
+Implement comparisons with `Integer.compare(a, b)`, `Comparator.comparingInt`, or other comparator factories rather than `a - b`; subtraction can overflow and return the wrong ordering. Comparators should be transitive and consistent. Consistency with `equals` is especially important when the comparator is used by `TreeSet` or `TreeMap`, because comparison equality determines uniqueness there.
+
+### Iteration, modification, and concurrency semantics
+
+Many ordinary collection iterators are *fail-fast*: they may throw `ConcurrentModificationException` after a structural modification outside the iterator. This is best-effort bug detection, not a thread-safety guarantee; code must not rely on the exception being thrown. To remove during a single-threaded traversal, use `Iterator.remove()` or `removeIf` where appropriate. Alternatively, collect changes and apply them after traversal.
+
+“Fail-safe” is informal terminology, not a Java collection category. `CopyOnWriteArrayList` iterators traverse a snapshot captured when the iterator is created, so later changes are not visible through that iterator. `ConcurrentHashMap` iterators are weakly consistent: they may reflect some concurrent updates, do not throw `ConcurrentModificationException` for those updates, and are not an atomic snapshot. Choose based on the consistency the algorithm requires.
+
+### Identity-based and weak-key maps
+
+`HashMap` compares keys using `hashCode` and `equals`; `IdentityHashMap` compares key references with `==`. For example, two distinct `new String("key")` objects are equivalent in a `HashMap` but separate keys in an `IdentityHashMap`. Use identity semantics only when object identity is intentionally part of the key contract.
+
+`WeakHashMap` weakly references its keys, allowing an entry to be removed after the key is no longer strongly reachable elsewhere. Collection is nondeterministic, so it is unsuitable when predictable eviction timing is required. A value that strongly references its own key can keep that key reachable and prevent collection. Avoid demonstrations based on small boxed `Integer` keys because cached instances can have other strong references.
+
+### Properties and configuration
+
+`Properties` is a `java.util` class that extends `Hashtable` and is conventionally used for string-based configuration. It supports key/value text files through `load` and `getProperty`; prefer `setProperty` for string entries. Keeping configuration outside source code avoids recompilation for ordinary configuration changes, but a checked-in properties file must not contain real passwords, tokens, or other secrets. Use environment variables or a secret manager for sensitive values.
+
+```java
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.Properties;
+
+Properties properties = new Properties();
+try (InputStream input = Files.newInputStream(Paths.get("application.properties"))) {
+	properties.load(input);
+}
+String endpoint = properties.getProperty("service.endpoint");
+String timeout = properties.getProperty("service.timeout", "5");
+```
+
+The lecture notes also list `Date`, `Calendar`, and `StringTokenizer` as adjacent `java.util` topics but provide no further treatment. For new date/time code, prefer `java.time` (available since Java 8); for tokenizing text, prefer `String.split`, `Scanner`, or a purpose-built parser depending on delimiter and quoting requirements.
 
 <div align="right"><a href="../topic-index.md">⬅️ Back to Topic Index</a></div>

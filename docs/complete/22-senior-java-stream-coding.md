@@ -2,7 +2,7 @@
 
 <div align="right"><a href="../topic-index.md">⬅️ Back to Topic Index</a></div>
 
-This practice set focuses on coding problems and design follow-ups suitable for experienced Java developers. It uses **Java 8 APIs only**: no `List.of`, `Stream.toList`, records, or newer language syntax. The 45 questions are examples of common interview patterns, not a claim that one document can contain every possible interview question.
+This practice set focuses on coding problems and design follow-ups suitable for experienced Java developers. It uses **Java 8 APIs only**: no `List.of`, `Stream.toList`, records, or newer language syntax. The 48 questions are examples of common interview patterns, not a claim that one document can contain every possible interview question.
 
 For Stream API concepts and semantics, see the [Stream API interview guide](08-stream-api.md). For the broader learning path, see the [topic index](../topic-index.md).
 
@@ -629,6 +629,49 @@ try (Stream<String> lines = Files.lines(path, StandardCharsets.UTF_8)) {
 ```
 
 `Files.lines` is lazy and must be closed; try-with-resources does that. `limit(100)` bounds the collected result, but the operation may still scan many lines before finding 100 matches. For large production files, consider streaming each match directly to a bounded sink rather than retaining results.
+
+### 46. Build a custom collector with `Collector.of`
+
+Use a custom collector only when the built-in collectors do not express the required accumulation clearly. This example joins uppercase words with a separator:
+
+```java
+Collector<String, StringJoiner, String> upperCaseJoiner = Collector.of(
+        () -> new StringJoiner(" | "),
+        (joiner, word) -> joiner.add(word.toUpperCase(Locale.ROOT)),
+        (left, right) -> left.merge(right),
+        StringJoiner::toString);
+
+String result = words.stream().collect(upperCaseJoiner);
+```
+
+The combiner must merge partial results consistently with the accumulator; this is essential if the collector is used with a parallel stream. Prefer `Collectors.joining` when the transformation and delimiter are all that is needed.
+
+### 47. Find departments that have no employees
+
+Given a master list of departments, `noneMatch` expresses the absence test directly:
+
+```java
+List<String> departmentsWithoutEmployees = allDepartments.stream()
+        .filter(department -> employees.stream()
+                .noneMatch(employee -> department.equals(employee.getDepartment())))
+        .collect(Collectors.toList());
+```
+
+This makes up to $O(d \times e)$ comparisons for $d$ departments and $e$ employees. For larger inputs, first collect observed department names into a `Set`, then filter the master list with `!observedDepartments.contains(department)`. Decide how null department values should be treated.
+
+### 48. Find distinct common values in two lists
+
+Build a lookup set once, then filter the first list. This preserves the first list's encounter order while returning each common value once:
+
+```java
+Set<Integer> secondLookup = new HashSet<Integer>(secondList);
+List<Integer> commonValues = firstList.stream()
+        .filter(secondLookup::contains)
+        .distinct()
+        .collect(Collectors.toList());
+```
+
+The set makes membership checks expected $O(1)$, yielding expected $O(n + m)$ work overall. The `distinct()` call is important if the first list contains repeated values; remove it if occurrences, rather than distinct values, are required. Define null and equality policies for the element type.
 
 ## Interview practice checklist
 

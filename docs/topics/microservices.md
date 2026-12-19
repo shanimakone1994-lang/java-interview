@@ -14,6 +14,8 @@ It allows clients or gateways to find currently available service instances. Reg
 
 A gateway provides a controlled ingress point for routing, protocol translation, authentication, rate limiting, and cross-cutting policies. It should not become a dense business orchestration layer.
 
+For a local Spring example, route `/users/**` to a User service on port `8081` and `/orders/**` to an Order service on `8082` through Spring Cloud Gateway on `8080`. Spring Cloud Gateway is the modern Spring-native option; Netflix Zuul 1, Ribbon, and Hystrix in older tutorials are legacy and should not be copied as current setup instructions. Keep resource authorization in the services as well as ingress authentication at the gateway.
+
 ## 4. What is the database-per-service pattern?
 
 Each service owns and changes its data storage directly. Other services use APIs or events rather than querying internal tables.
@@ -45,5 +47,7 @@ Use workload identities, mutual TLS or a service mesh when needed, short-lived t
 ![Java backend microservices architecture](../../assets/diagrams/java-backend-architecture.svg)
 
 **Follow-up:** Design a checkout flow that spans inventory, payment, and order services.
+
+For the configuration example and local run flow, see the [complete Microservices guide](../complete/17-microservices.md#9-api-gateway).
 
 <div align="right"><a href="../topic-index.md">⬅️ Back to Index</a></div>

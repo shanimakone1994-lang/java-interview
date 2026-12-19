@@ -28,9 +28,9 @@ Equal keys must share the same hash code. Otherwise a `HashMap` can store an equ
 
 It provides thread-safe concurrent reads and writes with finer-grained concurrency than an externally synchronized map. Compound operations can still require an explicit atomic method or lock.
 
-## 7. What is the difference between fail-fast and fail-safe iterators?
+## 7. How do fail-fast, snapshot, and weakly consistent iterators differ?
 
-Fail-fast iterators detect concurrent structural modification and throw `ConcurrentModificationException`. Fail-safe or snapshot-style iterators may avoid that exception but do not guarantee a live view.
+Fail-fast iterators may best-effort detect structural modification and throw `ConcurrentModificationException`; this is not a thread-safety guarantee. “Fail-safe” is informal terminology. `CopyOnWriteArrayList` uses snapshot iterators, while `ConcurrentHashMap` iterators are weakly consistent and may reflect some concurrent updates.
 
 ## 8. How do `Comparable` and `Comparator` differ?
 
@@ -57,6 +57,18 @@ String name = names.get(0);
 ## 12. How would you choose a collection for a cache?
 
 Define concurrency, eviction, TTL, ordering, memory, and hit-rate needs. A plain collection is rarely sufficient for production caching; a dedicated cache or Redis may be more appropriate.
+
+## Fast revision notes
+
+- Arrays have fixed length; collections provide resizable, generic containers. `Map` is separate from the `Collection` interface hierarchy.
+- `Collections` is the `java.util` utility class; `Collection` is an interface. The Collections Framework includes both plus their implementations and algorithms.
+- `PriorityQueue` removes by priority, not insertion order; its iterator is not sorted. `ArrayDeque` supports both ends and is generally preferred over legacy `Stack`.
+- `HashMap` uses `equals`/`hashCode`; `IdentityHashMap` uses `==`. `WeakHashMap` can lose entries after keys become otherwise unreachable, with nondeterministic GC timing.
+- Fail-fast is best-effort modification detection. `CopyOnWriteArrayList` iterators are snapshots; `ConcurrentHashMap` iterators are weakly consistent. “Fail-safe” is informal terminology.
+- Sort with `Comparator.comparing...` or `Integer.compare`, not subtraction; subtraction can overflow.
+- `Properties` is useful for non-secret string configuration. Never commit actual credentials or tokens; load sensitive values from environment variables or a secret manager.
+
+For detailed API examples, map/collection comparisons, and sorting guidance, see the [complete Collections guide](../complete/04-collections.md).
 
 ## Visual hierarchy
 

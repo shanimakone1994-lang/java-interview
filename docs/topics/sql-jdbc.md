@@ -44,4 +44,18 @@ Set a bounded pool size, validation, connection timeout, and minimum/maximum lif
 
 **Follow-up:** How would you diagnose a service whose database pool has frequent wait timeouts?
 
+## Quick revision checklist
+
+- Distinguish DDL, DML, query, access-control, and transaction commands; remember database dialect differences.
+- Primary key identifies rows; unique constraints enforce alternate uniqueness. Null handling and identity generation vary by database.
+- `DELETE`, `TRUNCATE`, and `DROP` have different scopes and vendor-specific transaction, trigger, and identity behavior.
+- `WHERE` filters rows before grouping; `HAVING` filters aggregate groups. `UNION` removes duplicates; `UNION ALL` preserves them and guarantees no ordering.
+- Use explicit `ORDER BY` for top-N, pagination, ranking, or “first/last” rows. Window functions retain rows; `GROUP BY` reduces them to groups.
+- `EXISTS` and `IN` are logical alternatives in many cases, not guaranteed performance winners. Watch for null semantics with `NOT IN`.
+- Indexes trade write/storage overhead for read improvements; verify with actual execution plans and representative data.
+- Use short transactions and consistent resource ordering to reduce deadlocks. Avoid `NOLOCK` as a generic remedy because it weakens correctness.
+- Normalization helps avoid update anomalies; denormalization is a measured workload trade-off. OLTP and OLAP describe different access patterns.
+
+For query examples, SQL dialect caveats, duplicate handling, constraints, CTEs, window functions, transactions, and optimization details, see the [complete Databases / SQL / PostgreSQL guide](../complete/01-databases-sql-postgresql.md).
+
 <div align="right"><a href="../topic-index.md">⬅️ Back to Index</a></div>
